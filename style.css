@@ -1,0 +1,65 @@
+:root {
+	color-scheme: dark;
+	font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+	background: #0b0809;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	overflow: hidden;
+	background:
+		radial-gradient(circle at 50% 15%, #402426 0, #171012 40%, #080707 100%);
+}
+
+body {
+	display: grid;
+	place-items: center;
+}
+
+#game-shell {
+	position: relative;
+	width: min(100vw, calc(100dvh * 430 / 820));
+	height: min(100dvh, calc(100vw * 820 / 430));
+	overflow: hidden;
+	background: #180b12;
+	box-shadow: 0 0 56px rgb(0 0 0 / 68%);
+}
+
+#game {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+#loading {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: #ffe9b0;
+	font-size: 16px;
+	letter-spacing: 0;
+	background: #180b12;
+	transition: opacity 180ms ease;
+}
+
+#loading.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#loading {
+		transition: none;
+	}
+}
